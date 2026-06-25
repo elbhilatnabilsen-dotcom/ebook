@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oneIA tech — Crea tu Negocio con IA</title>
+<style>
+  :root{
+    --primary:#6366F1; --primary-d:#4F46E5; --primary-l:#818CF8;
+    --accent:#EC4899; --accent-l:#F472B6;
+    --green:#10B981; --green-l:#34D399; --green-bg:rgba(16,185,129,.1);
+    --amber:#F59E0B; --amber-l:#FBBF24;
+    --blue:#3B82F6; --blue-l:#60A5FA;
+    --dark:#0F172A; --dark-2:#1E293B; --dark-3:#334155;
+    --bg:#F8FAFC; --bg-2:#F1F5F9;
+    --card:#FFFFFF;
+    --txt:#1E293B; --txt-2:#475569; --muted:#64748B; --muted-l:#94A3B8;
+    --line:#E2E8F0; --line-2:#CBD5E1;
+    --shadow:0 1px 3px rgba(15,23,42,.08),0 8px 24px rgba(15,23,42,.06);
+    --shadow-lg:0 4px 12px rgba(15,23,42,.1),0 20px 50px rgba(15,23,42,.12);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--txt);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  h1,h2,h3{font-family:'Georgia',serif;letter-spacing:-.02em;}
+  strong{font-weight:700;color:var(--dark);}
+  a{color:var(--primary);}
+  section{padding:72px 24px;}
+  @media(max-width:600px){section{padding:48px 16px;}}
+
+  .ib{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:22px;font-weight:700;font-family:Georgia,serif;}
+  .ib-indigo{background:linear-gradient(135deg,#6366F1,#818CF8);color:#fff;}
+  .ib-pink{background:linear-gradient(135deg,#EC4899,#F472B6);color:#fff;}
+  .ib-green{background:linear-gradient(135deg,#10B981,#34D399);color:#fff;}
+  .ib-amber{background:linear-gradient(135deg,#F59E0B,#FBBF24);color:#fff;}
+  .ib-blue{background:linear-gradient(135deg,#3B82F6,#60A5FA);color:#fff;}
+  .ib-slate{background:linear-gradient(135deg,#475569,#64748B);color:#fff;}
+  .ib-violet{background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#fff;}
+  .ib-rose{background:linear-gradient(135deg,#F43F5E,#FB7185);color:#fff;}
+
+  .wrap{max-width:920px;margin:0 auto;}
+
+  nav{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 24px;}
+  .nav-inner{max-width:920px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .nav-brand{font-family:Georgia,serif;font-weight:700;font-size:18px;color:var(--primary-d);display:flex;align-items:center;gap:10px;}
+  .nav-brand .logo-dot{width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800;letter-spacing:-.02em;}
+  .nav-brand .logo-dot span{font-size:9px;}
+  .nav-plazas{font-size:12px;font-weight:700;color:#E11D48;background:rgba(225,29,72,.08);padding:6px 14px;border-radius:100px;border:1px solid rgba(225,29,72,.15);}
+  @media(max-width:600px){.nav-plazas{display:none;}}
+  .nav-cta{background:var(--primary);color:#fff;font-weight:600;padding:10px 22px;border-radius:10px;text-decoration:none;font-size:14px;transition:all .15s;white-space:nowrap;}
+  .nav-cta:hover{background:var(--primary-d);transform:translateY(-1px);box-shadow:0 4px 12px rgba(99,102,241,.3);}
+
+  .hero{background:linear-gradient(135deg,#0F172A 0%,#1E1B4B 50%,#312E81 100%);color:#fff;padding:80px 24px 64px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(99,102,241,.15) 0,transparent 40%),radial-gradient(circle at 80% 70%,rgba(236,72,153,.1) 0,transparent 40%);pointer-events:none;}
+  .hero-inner{position:relative;z-index:1;max-width:680px;margin:0 auto;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:28px;backdrop-filter:blur(4px);}
+  .pulse-dot{width:7px;height:7px;background:#34D399;border-radius:50%;box-shadow:0 0 8px #34D399;animation:dotPulse 1.5s infinite;}
+  @keyframes dotPulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  .hero h1{font-size:clamp(34px,7vw,54px);line-height:1.1;margin-bottom:20px;font-weight:700;}
+  .hero h1 .hl{background:linear-gradient(135deg,#818CF8,#F472B6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero .sub{font-size:clamp(17px,2.5vw,20px);color:rgba(255,255,255,.7);max-width:540px;margin:0 auto 36px;line-height:1.6;}
+  .btn-main{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;font-size:18px;padding:20px 44px;border-radius:14px;text-decoration:none;box-shadow:0 10px 40px rgba(99,102,241,.4);transition:all .2s;border:none;cursor:pointer;font-family:inherit;}
+  .btn-main:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(99,102,241,.5);}
+  .hero-proof{margin-top:36px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.6);}
+  .hero-proof span{display:flex;align-items:center;gap:6px;}
+  .hero-proof b{color:rgba(255,255,255,.95);font-weight:600;}
+
+  .scarcity{margin-top:48px;}
+  .scarcity-track{max-width:380px;margin:0 auto;height:8px;background:rgba(255,255,255,.1);border-radius:100px;overflow:hidden;}
+  .scarcity-fill{height:100%;background:linear-gradient(90deg,#F87171,#E11D48);border-radius:100px;transition:width 1s;}
+  .scarcity-label{margin-top:14px;font-size:14px;color:rgba(255,255,255,.6);}
+  .scarcity-label strong{color:#FCA5A5;font-size:18px;font-weight:700;}
+
+  .sec-head{text-align:center;margin-bottom:44px;}
+  .sec-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:10px;}
+  .sec-head h2{font-size:clamp(28px,5vw,38px);color:var(--dark);line-height:1.15;}
+  .sec-head .desc{color:var(--muted);font-size:16px;max-width:520px;margin:12px auto 0;}
+
+  .pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:680px){.pain-grid{grid-template-columns:1fr;}}
+  .block{border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);}
+  .block.bad{background:#FEF2F2;border:1px solid #FECACA;}
+  .block.good{background:#ECFDF5;border:1px solid #A7F3D0;}
+  .block h3{font-size:19px;margin-bottom:18px;color:var(--dark);display:flex;align-items:center;gap:12px;}
+  .block ul{list-style:none;}
+  .block ul li{padding:10px 0 10px 32px;position:relative;font-size:15px;color:var(--txt-2);line-height:1.5;border-bottom:1px solid rgba(0,0,0,.04);}
+  .block ul li:last-child{border-bottom:none;}
+  .block.bad ul li::before{content:"\2715";position:absolute;left:0;top:10px;color:#EF4444;font-weight:800;font-size:15px;}
+  .block.good ul li::before{content:"\2713";position:absolute;left:0;top:10px;color:#10B981;font-weight:800;font-size:16px;}
+
+  .mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:780px){.mod-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.mod-grid{grid-template-columns:1fr;}}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;transition:all .2s;box-shadow:var(--shadow);}
+  .mod:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary-l);}
+  .mod h4{font-size:16px;color:var(--dark);margin:14px 0 6px;font-family:Georgia,serif;font-weight:700;}
+  .mod p{font-size:13.5px;color:var(--muted);line-height:1.5;}
+  .mod .tag{display:inline-block;background:var(--green-bg);color:var(--green);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;margin-top:10px;}
+
+  .tools-grid{display:grid;gap:16px;}
+  .tool{display:flex;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow);transition:all .2s;}
+  .tool:hover{box-shadow:var(--shadow-lg);border-color:var(--primary-l);}
+  @media(max-width:600px){.tool{flex-direction:column;gap:16px;}}
+  .tool h4{font-size:18px;color:var(--dark);margin-bottom:4px;font-family:Georgia,serif;font-weight:700;}
+  .tool .val{font-size:12px;color:var(--primary);font-weight:700;margin-bottom:10px;display:block;text-transform:uppercase;letter-spacing:.05em;}
+  .tool p{font-size:14.5px;color:var(--muted);line-height:1.6;}
+
+  .testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:680px){.testi-grid{grid-template-columns:1fr;}}
+  .testi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+  .testi .stars{font-size:16px;letter-spacing:2px;margin-bottom:12px;color:var(--amber);}
+  .testi p{font-size:14.5px;color:var(--txt-2);font-style:italic;line-height:1.6;margin-bottom:14px;}
+  .testi .who{font-size:13px;color:var(--primary);font-weight:700;}
+
+  .price-wrap{display:flex;justify-content:center;padding:20px 0;}
+  .price-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:540px;width:100%;overflow:hidden;box-shadow:var(--shadow-lg);}
+  .price-top{background:linear-gradient(135deg,var(--primary-d),var(--primary));color:#fff;padding:40px 36px 32px;text-align:center;}
+  .price-badge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:20px;}
+  .price-top h3{font-size:24px;margin-bottom:16px;color:#fff;}
+  .price-amount{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:8px;}
+  .price-old{color:rgba(255,255,255,.5);text-decoration:line-through;font-size:20px;}
+  .price-new{font-size:60px;font-weight:700;color:#fff;font-family:Georgia,serif;line-height:1;}
+  .price-note{color:rgba(255,255,255,.7);font-size:14px;}
+  .price-mid{padding:28px 36px;background:var(--bg-2);}
+  .price-list{list-style:none;}
+  .price-list li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;font-size:14.5px;color:var(--txt);border-bottom:1px solid var(--line);}
+  .price-list li:last-child{border-bottom:none;}
+  .price-list li .chk{width:20px;height:20px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:1px;}
+  .price-list li .strike{text-decoration:line-through;color:var(--muted-l);font-size:13px;}
+  .price-bottom{padding:28px 36px 36px;text-align:center;background:#fff;}
+  .btn-pay{display:block;width:100%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;font-size:19px;padding:22px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;box-shadow:0 10px 40px rgba(99,102,241,.3);transition:all .2s;letter-spacing:.02em;}
+  .btn-pay:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(99,102,241,.4);}
+  .pay-trust{margin-top:16px;font-size:12.5px;color:var(--muted);}
+  .pay-guarantee{margin-top:18px;font-size:13px;color:var(--muted);padding-top:18px;border-top:1px solid var(--line);}
+  .pay-guarantee strong{color:var(--green);}
+
+  .guarantee{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .guarantee .g-badge{width:64px;height:64px;background:linear-gradient(135deg,var(--green),var(--green-l));border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px;color:#fff;font-size:30px;font-weight:800;font-family:Georgia,serif;box-shadow:0 8px 24px rgba(16,185,129,.3);}
+  .guarantee h3{font-size:20px;color:var(--dark);}
+  .guarantee p{color:var(--muted);font-size:15px;max-width:420px;}
+
+  .faq-list{max-width:680px;margin:0 auto;}
+  .faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:all .2s;box-shadow:var(--shadow);}
+  .faq:hover{border-color:var(--primary-l);}
+  .faq-q{padding:20px 24px;font-size:15.5px;font-weight:600;color:var(--dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:inherit;background:none;border:none;width:100%;text-align:left;}
+  .faq-q .arr{font-size:22px;color:var(--primary);transition:transform .25s;font-weight:300;}
+  .faq.open .faq-q .arr{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq.open .faq-a{max-height:300px;}
+  .faq-a p{padding:0 24px 20px;color:var(--muted);font-size:14.5px;line-height:1.6;}
+
+  .final{text-align:center;background:linear-gradient(135deg,var(--primary-d),var(--primary));border-radius:24px;padding:56px 32px;color:#fff;box-shadow:var(--shadow-lg);}
+  .final h2{font-size:clamp(28px,5vw,36px);color:#fff;margin-bottom:16px;}
+  .final p{color:rgba(255,255,255,.8);font-size:16px;max-width:460px;margin:0 auto 32px;}
+  .btn-white{display:inline-flex;background:#fff;color:var(--primary-d);font-weight:700;font-size:18px;padding:20px 44px;border-radius:14px;text-decoration:none;box-shadow:0 10px 40px rgba(0,0,0,.2);transition:all .2s;border:none;cursor:pointer;font-family:inherit;}
+  .btn-white:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(0,0,0,.25);}
+
+  footer{padding:40px 24px;text-align:center;background:var(--dark);color:var(--muted-l);}
+  footer p{font-size:13px;}
+  footer strong{color:#fff;}
+  footer a{color:var(--primary-l);}
+
+  .calendly-wrap{max-width:600px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);}
+  .calendly-inline-widget{min-width:320px;height:640px;}
+
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(8px);z-index:999;display:none;align-items:center;justify-content:center;padding:24px;}
+  .overlay.show{display:flex;}
+  .exit-card{max-width:460px;width:100%;background:#fff;border-radius:24px;padding:44px 32px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.3);position:relative;animation:pop .3s ease;}
+  @keyframes pop{from{transform:scale(.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .exit-close{position:absolute;top:16px;right:16px;background:var(--bg-2);border:none;color:var(--muted);font-size:18px;width:32px;height:32px;border-radius:50%;cursor:pointer;transition:all .15s;}
+  .exit-close:hover{background:#FEE2E2;color:#EF4444;}
+  .exit-badge{width:56px;height:56px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:800;font-family:Georgia,serif;}
+  .exit-card h3{font-size:22px;color:var(--dark);margin-bottom:10px;}
+  .exit-card .sub{color:var(--muted);font-size:15px;margin-bottom:24px;line-height:1.6;}
+  .exit-opts{display:flex;flex-direction:column;gap:12px;}
+  .exit-opt{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit;transition:all .15s;}
+  .exit-opt.call{background:var(--bg-2);border:1.5px solid var(--line-2);color:var(--txt);}
+  .exit-opt.call:hover{border-color:var(--blue);color:var(--blue);}
+  .exit-opt.buy{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;}
+  .exit-opt.buy:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(99,102,241,.3);}
+
+  /* ===== CONGRATS OVERLAY ===== */
+  .congrats-overlay{position:fixed;inset:0;background:rgba(15,23,42,.85);backdrop-filter:blur(8px);z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;}
+  .congrats-overlay.show{display:flex;animation:fadeIn .4s ease;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .congrats-card{max-width:480px;width:100%;background:linear-gradient(165deg,var(--card),var(--bg-2));border:1px solid var(--primary-l);border-radius:28px;padding:48px 36px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:slideUp .5s ease;position:relative;overflow:hidden;}
+  @keyframes slideUp{from{transform:translateY(30px) scale(.95);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}
+  .congrats-card::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(99,102,241,.08),transparent 60%);pointer-events:none;animation:rotate 8s linear infinite;}
+  @keyframes rotate{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+  .congrats-card>*{position:relative;z-index:1;}
+  .congrats-icon{width:72px;height:72px;background:linear-gradient(135deg,var(--green),var(--green-l));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:#fff;font-size:34px;font-weight:800;font-family:Georgia,serif;box-shadow:0 8px 24px rgba(16,185,129,.4);}
+  .congrats-card h2{font-size:26px;color:var(--dark);margin-bottom:12px;line-height:1.2;}
+  .congrats-card .msg{color:var(--txt-2);font-size:16px;line-height:1.7;margin-bottom:12px;}
+  .congrats-card .msg strong{color:var(--primary-d);}
+  .congrats-card .highlight{background:linear-gradient(135deg,rgba(99,102,241,.06),rgba(236,72,153,.04));border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0;font-size:15px;color:var(--txt);}
+  .congrats-card .highlight strong{color:var(--accent);}
+  .congrats-card .redirect-msg{color:var(--muted);font-size:14px;margin:16px 0 20px;}
+  .congrats-spinner{width:40px;height:40px;border:3px solid var(--line);border-top-color:var(--primary);border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .congrats-pay-btn{display:block;width:100%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:700;font-size:18px;padding:20px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;box-shadow:0 10px 40px rgba(99,102,241,.3);transition:all .2s;margin-top:8px;}
+  .congrats-pay-btn:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(99,102,241,.4);}
+  .congrats-skip{display:block;margin-top:14px;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline;}
+  .congrats-skip:hover{color:var(--primary);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="logo-dot">1<span>AI</span></div>
+      oneIA tech
+    </div>
+    <div class="nav-plazas" id="navPlazas">Plazas limitadas</div>
+    <a class="nav-cta" href="#precio">Obtener acceso</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="pulse-dot"></span> 10 guias completas · 3 herramientas PRO · Juridico Espana</div>
+    <h1>Crea tu negocio<br>con <span class="hl">Inteligencia Artificial</span></h1>
+    <p class="sub">10 guias paso a paso (incluido WordPress), 3 herramientas interactivas profesionales y todo el marco legal espanol. Todo para lanzar tu negocio en 30 dias.</p>
+    <a class="btn-main" href="#precio">Quiero mi acceso — 19,99 €</a>
+    <div class="hero-proof">
+      <span><b>4,9/5</b> valoracion</span>
+      <span><b>Pago seguro</b> PayPal</span>
+      <span><b>Acceso</b> + actualizaciones anuales</span>
+      <span><b>Garantia</b> 14 dias</span>
+    </div>
+    <div class="scarcity">
+      <div class="scarcity-track"><div class="scarcity-fill" id="scarcityFill"></div></div>
+      <div class="scarcity-label" id="scarcityLabel"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN / GAIN -->
+<section>
+  <div class="sec-head">
+    <span class="sec-tag">El punto de partida</span>
+    <h2>Por que aun no has despegado?</h2>
+    <p class="desc">La mayoria de emprendedores se frenan por las mismas razones. Reconoces alguna.</p>
+  </div>
+  <div class="pain-grid">
+    <div class="block bad">
+      <h3><span class="ib ib-rose">!</span> Lo que te frena</h3>
+      <ul>
+        <li>Demasiada informacion, <strong>nada claro</strong></li>
+        <li>Tutoriales <strong>vagos o en ingles</strong></li>
+        <li>Miedo a <strong>invertir y fracasar</strong></li>
+        <li>No sabes <strong>por donde empezar</strong> con la IA</li>
+        <li>Falta de <strong>tiempo</strong> para aprender todo</li>
+      </ul>
+    </div>
+    <div class="block good">
+      <h3><span class="ib ib-green">\2713</span> Lo que cambia hoy</h3>
+      <ul>
+        <li>Guias <strong>A&rarr;Z</strong> que te toman de la mano</li>
+        <li><strong>10 negocios</strong> cubiertos (incluido WordPress)</li>
+        <li><strong>3 herramientas PRO</strong> interactivas incluidas</li>
+        <li><strong>Prompts y workflows</strong> listos para usar</li>
+        <li>Juridico <strong>Espana</strong> en cada modulo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MODULOS -->
+<section style="background:var(--bg-2);">
+  <div class="sec-head">
+    <span class="sec-tag">10 Negocios</span>
+    <h2>Elige tu camino</h2>
+    <p class="desc">Cada guia es un recorrido completo: definicion, inicio, como ganar, errores, prompts, workflows y hoja de ruta de 30 dias.</p>
+  </div>
+  <div class="mod-grid">
+    <div class="mod"><div class="ib ib-indigo">$</div><h4>E-commerce + WordPress</h4><p>Shopify + WordPress/WooCommerce, productos ganadores, fichas auto, chatbot.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-amber">A</div><h4>Amazon FBA</h4><p>Private Label, sourcing, listing SEO, PPC, resenas.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-green">#</div><h4>Inmobiliaria</h4><p>Mandatos, tasacion, anuncios, compradores auto.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-slate">/</div><h4>Construccion</h4><p>Presupuestos en 2 min, seguimiento, resenas.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-violet">&lt;/&gt;</div><h4>SaaS / Software</h4><p>De la idea al MRR. No-code, conversion, churn.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-pink">\25B6</div><h4>Creador de Contenido</h4><p>Audiencia rentable. Guiones, newsletter, monetizacion.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-blue">\25A3</div><h4>Freelance</h4><p>Clientes que te buscan. Propuestas, tarifas, onboarding.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-rose">\25CE</div><h4>Coaching</h4><p>Convierte tu experiencia en ingresos. Sesiones, escalado.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-amber">\25A4</div><h4>Productos Digitales</h4><p>Ebooks, formaciones, plantillas. Embudos de venta.</p><span class="tag">Guia completa</span></div>
+    <div class="mod"><div class="ib ib-blue">W</div><h4>Sitios Web (WordPress)</h4><p>Crear sitios web profesionales con WordPress + IA para clientes.</p><span class="tag">NUEVO</span></div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section>
+  <div class="sec-head">
+    <span class="sec-tag">3 Herramientas PRO</span>
+    <h2>No solo teoria — herramientas que actuan</h2>
+    <p class="desc">Tres herramientas interactivas incluidas. Cada una resuelve un problema distinto de tu negocio.</p>
+  </div>
+  <div class="tools-grid">
+    <div class="tool">
+      <div class="ib ib-amber">\26A1</div>
+      <div><h4>Generador de Prompts</h4><span class="val">Valorado en 49 € — Incluido</span><p>Elige tu negocio y tu necesidad. El sistema genera un prompt profesional listo para copiar en ChatGPT. 90 combinaciones posibles.</p></div>
+    </div>
+    <div class="tool">
+      <div class="ib ib-green">%</div>
+      <div><h4>Calculadora de Rentabilidad PRO</h4><span class="val">Valorado en 69 € — Incluido</span><p>Selecciona tu negocio, introduce tus cifras y obtén: beneficio neto, punto de equilibrio, proyeccion 12 meses y recomendacion de IA.</p></div>
+    </div>
+    <div class="tool">
+      <div class="ib ib-blue">\2666</div>
+      <div><h4>CRM Excel Personalizado</h4><span class="val">Valorado en 59 € — Incluido</span><p>Elige tu negocio y descarga un CRM profesional en Excel. Tabla vacia lista para rellenar, con columnas adaptadas a tu sector.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--bg-2);">
+  <div class="sec-head">
+    <span class="sec-tag">Resultados</span>
+    <h2>Lo que dicen los miembros</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi"><div class="stars">\2605\2605\2605\2605\2605</div><p>«En 3 semanas, mi tienda funciona con prompts automatizados. Las fichas se redactan solas. Ahorro 20h/semana.»</p><div class="who">— Carlos, e-commerce</div></div>
+    <div class="testi"><div class="stars">\2605\2605\2605\2605\2605</div><p>«Mi producto Amazon llego al top 10 en 6 semanas. La calculadora me mostro la rentabilidad antes de invertir.»</p><div class="who">— Mehdi, Amazon FBA</div></div>
+    <div class="testi"><div class="stars">\2605\2605\2605\2605\2605</div><p>«Creo sitios WordPress con IA en 2 dias para mis clientes. Cobro 800€ por algo que antes me tomaba 2 semanas.»</p><div class="who">— Laura, web designer</div></div>
+    <div class="testi"><div class="stars">\2605\2605\2605\2605\2605</div><p>«Lance mi SaaS en 3 semanas en vez de 6 meses. El generador de prompts y el CRM lo cambiaron todo.»</p><div class="who">— Lucas, fundador SaaS</div></div>
+  </div>
+</section>
+
+<!-- PRECIO -->
+<section id="precio" style="scroll-margin-top:80px;">
+  <div class="sec-head">
+    <span class="sec-tag">Acceso VIP</span>
+    <h2>Unete como miembro</h2>
+    <p class="desc" id="precioDesc">Plazas limitadas al precio de lanzamiento. Cuando se llenen, el precio vuelve a 59,99 €.</p>
+  </div>
+  <div class="price-wrap">
+    <div class="price-card">
+      <div class="price-top">
+        <span class="price-badge">Oferta de lanzamiento</span>
+        <h3>Acceso VIP Completo</h3>
+        <div class="price-amount"><span class="price-old">520 €</span><span class="price-new">19,99 €</span></div>
+        <p class="price-note">Pago unico · Acceso + actualizaciones anuales · Sin suscripcion</p>
+      </div>
+      <div class="price-mid">
+        <ul class="price-list">
+          <li><span class="chk">\2713</span><div>10 guias de negocio completas A&rarr;Z (incluido WordPress) <span class="strike">— 297 €</span></div></li>
+          <li><span class="chk">\2713</span><div>Guia universal de Publicidad <span class="strike">— 47 €</span></div></li>
+          <li><span class="chk">\2713</span><div>Generador de Prompts interactivo <span class="strike">— 49 €</span></div></li>
+          <li><span class="chk">\2713</span><div>Calculadora de Rentabilidad PRO <span class="strike">— 69 €</span></div></li>
+          <li><span class="chk">\2713</span><div>CRM Excel personalizado <span class="strike">— 59 €</span></div></li>
+          <li><span class="chk">\2713</span><div>Juridico Espana (autonomo, IVA, LOPD)</div></li>
+          <li><span class="chk">\2713</span><div>Hoja de ruta 30 dias por negocio</div></li>
+          <li><span class="chk">\2713</span><div>Actualizaciones cada ano (nuevos modulos, herramientas y prompts)</div></li>
+          <li><span class="chk">\2713</span><div>Acceso en todos tus dispositivos + actualizaciones anuales</div></li>
+        </ul>
+      </div>
+      <div class="price-bottom">
+        <button class="btn-pay" onclick="goToPaypal()">Pagar 19,99 € y empezar ahora</button>
+        <p class="pay-trust">PayPal · Tarjeta aceptada · Pago 100% seguro</p>
+        <div class="pay-guarantee"><strong>Garantia 14 dias.</strong> Si no te convence, devolucion integra. Sin preguntas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDLY -->
+<section id="calendly" style="background:var(--bg-2);">
+  <div class="sec-head">
+    <span class="sec-tag">Dudas?</span>
+    <h2>Habla con nosotros</h2>
+    <p class="desc">Reserva una llamada gratuita de 15 minutos. Te ayudamos a elegir el negocio adecuado y respondemos a tus preguntas.</p>
+  </div>
+  <div class="calendly-wrap">
+    <div class="calendly-inline-widget" data-url="https://calendly.com/contact-oneiatech/reunion-de-15-minutos-gratis"></div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section>
+  <div class="guarantee">
+    <div class="g-badge">\2713</div>
+    <h3>Sin riesgo para ti</h3>
+    <p>Pagas 19,99 €. Accedes a todo. Si en 14 dias no estas convencido, te devolvemos el 100%. Tu no tienes nada que perder.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--bg-2);">
+  <div class="sec-head">
+    <span class="sec-tag">Dudas</span>
+    <h2>Preguntas frecuentes</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq"><button class="faq-q" onclick="toggleFaq(this)">Necesito saber programar? <span class="arr">+</span></button><div class="faq-a"><p>No. Todo esta explicado paso a paso. Las herramientas son no-code. Copias y pegas los prompts en ChatGPT o Claude.</p></div></div>
+    <div class="faq"><button class="faq-q" onclick="toggleFaq(this)">Necesito pagar suscripciones? <span class="arr">+</span></button><div class="faq-a"><p>No para empezar. ChatGPT y Claude gratuitos son suficientes. Las herramientas Pro son opcionales.</p></div></div>
+    <div class="faq"><button class="faq-q" onclick="toggleFaq(this)">Las guias son para Espana? <span class="arr">+</span></button><div class="faq-a"><p>Si. Cada modulo incluye la seccion juridica espanola: autonomo, SL, IVA 21%, AEAT, IRPF, LOPD. Tramites paso a paso.</p></div></div>
+    <div class="faq"><button class="faq-q" onclick="toggleFaq(this)">Cuanto tiempo para resultados? <span class="arr">+</span></button><div class="faq-a"><p>La hoja de ruta es de 30 dias. Los primeros resultados suelen llegar entre el dia 10 y el 30.</p></div></div>
+    <div class="faq"><button class="faq-q" onclick="toggleFaq(this)">Y si no me gusta? <span class="arr">+</span></button><div class="faq-a"><p>Garantia de 14 dias, devolucion integra sin preguntas. No asumes ningun riesgo.</p></div></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section>
+  <div class="final">
+    <h2>Tu negocio con IA<br>empieza hoy</h2>
+    <p>10 guias, 3 herramientas PRO, juridico Espana. Todo por 19,99 €.</p>
+    <a class="btn-white" href="#precio">Obtener mi acceso VIP</a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>oneIA tech</strong> · 2026 · Espana</p>
+  <p style="margin-top:6px;"><a href="/cdn-cgi/l/email-protection#05666a6b71646671286a6b606c647160666d456068646c692b666a68"><span class="__cf_email__" data-cfemail="b6d5d9d8c2d7d5c29bd9d8d3dfd7c2d3d5def6d3dbd7dfda98d5d9db">[email&#160;protected]</span></a></p>
+</footer>
+
+</div>
+
+<!-- EXIT POPUP -->
+<div class="overlay" id="exitOverlay">
+  <div class="exit-card">
+    <button class="exit-close" onclick="closeExit()">\2715</button>
+    <div class="exit-badge">!</div>
+    <h3>Te vas sin tu acceso?</h3>
+    <p class="sub">El precio de <strong style="color:var(--primary);">19,99 €</strong> solo esta disponible para las primeras plazas.</p>
+    <div class="exit-opts">
+      <a class="exit-opt call" href="https://calendly.com/contact-oneiatech/reunion-de-15-minutos-gratis" target="_blank">Hablar con un asesor (15 min gratis)</a>
+      <a class="exit-opt buy" href="#precio" onclick="closeExit()">Usar mi acceso a 19,99 €</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONGRATS OVERLAY ===== -->
+<div class="congrats-overlay" id="congratsOverlay">
+  <div class="congrats-card">
+    <div class="congrats-icon">\2713</div>
+    <h2>Felicidades por dar este paso</h2>
+    <p class="msg">Acabas de tomar la decision que va a <strong>cambiar tu vida</strong>. No muchos se atreven a invertir en si mismos de esta forma.</p>
+    <p class="msg">En unos segundos vas a recibir acceso a <strong>10 guias completas</strong>, <strong>3 herramientas profesionales</strong> y todo lo que necesitas para lanzar tu negocio con IA.</p>
+    <div class="highlight">
+      <strong>Lo que te espera:</strong><br>
+      Tu negocio automatizado. Mas tiempo libre. Mas ingresos. Y sobre todo, la libertad de ser tu propio jefe.
+    </div>
+    <p class="redirect-msg">Te redirigimos a PayPal para completar tu pago seguro de 19,99 €...</p>
+    <div class="congrats-spinner" id="congratsSpinner"></div>
+    <button class="congrats-pay-btn" id="congratsPayBtn" style="display:none;" onclick="redirectToPaypal()">Ir a PayPal ahora</button>
+    <button class="congrats-skip" onclick="redirectToPaypal()">Continuar al pago</button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ===== PAYPAL LINK ===== */
+var PAYPAL_URL='https://www.paypal.com/ncp/payment/Z2RSSEUB6EWWL';
+
+function goToPaypal(){
+  /* Mostrar overlay de felicitaciones */
+  document.getElementById('congratsOverlay').classList.add('show');
+  /* Registrar intencion de compra */
+  try{localStorage.setItem('pay_clicked',Date.now()+'');}catch(e){}
+  /* Auto-redirect despues de 5 segundos, o mostrar boton manual */
+  setTimeout(function(){
+    var btn=document.getElementById('congratsPayBtn');
+    var sp=document.getElementById('congratsSpinner');
+    var msg=document.querySelector('.redirect-msg');
+    if(btn)btn.style.display='block';
+    if(sp)sp.style.display='none';
+    if(msg)msg.textContent='Haz clic abajo para completar tu pago seguro:';
+  },5000);
+}
+function redirectToPaypal(){
+  window.location.href=PAYPAL_URL;
+}
+
+/* ===== CONTADOR DINAMICO DE PLAZAS ===== */
+function calcularPlazas(){
+  var lanzamiento=new Date('2026-06-24T00:00:00');
+  var ahora=new Date();
+  var diasPasados=Math.floor((ahora-lanzamiento)/(24*60*60*1000));
+  if(diasPasados<0)diasPasados=0;
+  var vendidas=Math.min(47,Math.floor(diasPasados*1.5)+3);
+  var restantes=Math.max(3,50-vendidas);
+  return restantes;
+}
+function actualizarScarcity(){
+  var restantes=calcularPlazas();
+  var vendidas=50-restantes;
+  var pct=(vendidas/50)*100;
+  var fill=document.getElementById('scarcityFill');
+  var label=document.getElementById('scarcityLabel');
+  var nav=document.getElementById('navPlazas');
+  var precioDesc=document.getElementById('precioDesc');
+  if(fill)fill.style.width=pct+'%';
+  if(label)label.innerHTML='<strong>'+vendidas+' plazas</strong> vendidas de 50 — Quedan <strong>'+restantes+'</strong>';
+  if(nav)nav.textContent=restantes+' plazas restantes';
+  if(precioDesc)precioDesc.innerHTML='Quedan <strong>'+restantes+' plazas</strong> al precio de lanzamiento. Cuando se llenen, el precio vuelve a 59,99 €.';
+}
+actualizarScarcity();
+
+/* ===== EXIT POPUP ===== */
+var exitShown=false;
+try{exitShown=sessionStorage.getItem('exit_done')==='1';}catch(e){}
+function triggerExit(){if(exitShown)return;exitShown=true;try{sessionStorage.setItem('exit_done','1');}catch(e){}document.getElementById('exitOverlay').classList.add('show');}
+function closeExit(){document.getElementById('exitOverlay').classList.remove('show');}
+document.addEventListener('mouseleave',function(e){if(e.clientY<=0)triggerExit();});
+var lastAct=Date.now();
+window.addEventListener('scroll',function(){lastAct=Date.now();});
+window.addEventListener('touchstart',function(){lastAct=Date.now();});
+setInterval(function(){if(Date.now()-lastAct>40000)triggerExit();},5000);
+
+/* ===== FAQ ===== */
+function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
+</script>
+
+<!-- CALENDLY WIDGET SCRIPT -->
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>
